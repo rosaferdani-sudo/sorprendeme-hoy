@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d4aff">
+<title>Sorpréndeme Hoy</title>
+<style>
+:root{--purple:#6d4aff;--ink:#25223a;--muted:#77738c;--paper:#fbfaff;--line:#eeeaf8}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f3efff,#fff 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+.wrap{max-width:520px;margin:auto;min-height:100vh;padding:22px 18px 34px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 25px}
+.brand{font-weight:850;font-size:19px;letter-spacing:-.5px}.brand span{color:var(--purple)}
+.pill{border:1px solid #e6defe;border-radius:99px;padding:8px 12px;color:var(--purple);font-size:12px;font-weight:700;background:white}
+h1{font-size:34px;line-height:1.08;letter-spacing:-1.3px;margin:10px 0}.sub{color:var(--muted);line-height:1.5;margin:0 0 22px}
+.card{background:white;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 14px 40px #4c36a010}
+.eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--purple);font-weight:800}
+.emoji{font-size:54px;margin:16px 0 8px}.surprise-title{font-size:25px;line-height:1.15;letter-spacing:-.6px;margin:5px 0 10px}
+.desc{color:#625e75;line-height:1.55;margin:0 0 18px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tag{background:#f4f0ff;color:#6650bf;border-radius:99px;padding:7px 10px;font-size:12px;font-weight:700}
+button,select{font:inherit}button{border:0;cursor:pointer;border-radius:15px;padding:14px 16px;font-weight:800}
+.primary{background:var(--purple);color:white;width:100%;box-shadow:0 8px 18px #6d4aff30}.secondary{background:#f3efff;color:var(--purple)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}
+.section h2{font-size:17px;margin:0}.small{color:var(--muted);font-size:12px}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}
+.cat{white-space:nowrap;background:white;border:1px solid var(--line);padding:9px 13px;border-radius:99px;color:#68637a;font-size:13px;font-weight:700}
+.cat.active{background:#eee8ff;border-color:#d8cbff;color:var(--purple)}
+.list{display:grid;gap:9px}.item{display:flex;align-items:center;gap:12px;background:white;border:1px solid var(--line);border-radius:17px;padding:12px}
+.item .mini{font-size:25px}.item strong{display:block;font-size:14px}.item small{color:var(--muted)}
+.item button{margin-left:auto;padding:8px 10px;background:#f5f2fb;color:var(--purple)}
+footer{text-align:center;color:#9893a8;font-size:11px;margin:28px 0 4px}
+.hidden{display:none!important}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="brand">✨ <span>Sorpréndeme</span> Hoy</div><div class="pill">Tu momento de hoy</div></header>
+<h1>Hoy puede pasar<br>algo bonito.</h1>
+<p class="sub">Una pequeña sorpresa para salir de la rutina. Elige una categoría o deja que el día te sorprenda.</p>
+<section class="card" aria-live="polite">
+<div class="eyebrow">✦ Tu sorpresa</div><div class="emoji" id="emoji">🎁</div>
+<h2 class="surprise-title" id="title">Prepara una merienda especial</h2>
+<p class="desc" id="desc">Dedica un ratito a preparar algo rico, pon tu canción favorita y disfruta sin prisas.</p>
+<div class="meta"><span class="tag" id="category">Bienestar</span><span class="tag" id="time">15 minutos</span><span class="tag" id="cost">Gratis</span></div>
+<button class="primary" id="next">🎲 Sorpréndeme otra vez</button>
+<div class="actions"><button class="secondary" id="save">♡ Guardar</button><button class="secondary" id="share">↗ Compartir</button></div>
+</section>
+<div class="section"><h2>Explora por estado de ánimo</h2><span class="small">Elige lo que te apetezca</span></div>
+<div class="categories" id="categories"></div>
+<div class="section"><h2>Mis favoritas</h2><span class="small" id="count">0 guardadas</span></div>
+<div class="list" id="favorites"><div class="small">Todavía no has guardado ninguna. Cuando encuentres una sorpresa que te guste, pulsa «Guardar».</div></div>
+<footer>Prototipo inicial · Sorpréndeme Hoy<br>Las sorpresas se guardan en este dispositivo.</footer>
+</main>
+<script>
+const data=[
+["☀️","Paseo sin destino","Sal a caminar durante 20 minutos por una calle o parque que no suelas visitar. Mira los detalles y deja el móvil en el bolsillo.","Aventura","20 min","Gratis"],
+["☕","Café con calma","Prepárate tu bebida favorita, siéntate junto a una ventana y disfruta diez minutos sin mirar pantallas.","Bienestar","10 min","Gratis"],
+["💌","Envía un mensaje bonito","Escribe a alguien que aprecias para decirle algo concreto que te gusta de esa persona.","Conexión","5 min","Gratis"],
+["🎶","Tu canción de siempre","Pon una canción que te traiga buenos recuerdos y escúchala de principio a fin.","Alegría","4 min","Gratis"],
+["🍓","Merienda especial","Prepara una merienda sencilla con lo que tengas en casa. Sírvela en tu plato favorito.","En casa","15 min","Económico"],
+["📸","Caza tres colores","Haz tres fotos: una de algo rojo, otra de algo azul y otra de algo amarillo.","Creatividad","10 min","Gratis"],
+["🕯️","Un rincón acogedor","Ordena un pequeño rincón, añade una manta o una luz cálida y regálate un momento tranquilo.","En casa","15 min","Gratis"],
+["🌱","Cuida una planta","Riega tus plantas, quita hojas secas o coloca una maceta donde reciba mejor luz.","En casa","10 min","Gratis"],
+["😂","Ríete un rato","Busca un vídeo corto de humor o recuerda una anécdota divertida y compártela con alguien.","Alegría","10 min","Gratis"],
+["🧩","Reto de memoria","Intenta recordar diez cosas que te hacían ilusión cuando eras pequeño o pequeña.","Creatividad","8 min","Gratis"],
+["🍃","Respira al aire libre","Sal un momento, respira profundamente y observa cinco cosas que normalmente pasan desapercibidas.","Bienestar","5 min","Gratis"],
+["📚","Lee algo diferente","Abre un libro, revista o artículo que no suelas leer y dedica diez minutos a descubrirlo.","Creatividad","10 min","Gratis"],
+["🥗","Inventa una receta","Combina dos ingredientes que ya tengas en casa y crea una pequeña receta nueva.","En casa","20 min","Económico"],
+["🧡","Agradece algo pequeño","Piensa en tres detalles de hoy que te hayan hecho sentir bien. Si quieres, apúntalos.","Bienestar","5 min","Gratis"],
+["🎨","Dibujo sin reglas","Coge papel y lápiz y dibuja durante cinco minutos sin preocuparte por el resultado.","Creatividad","5 min","Gratis"],
+["🧺","Transforma un espacio","Cambia de sitio tres objetos de una estantería o mesa para darle un aire distinto.","En casa","10 min","Gratis"],
+["🌅","Mira el cielo","Busca un lugar seguro desde el que puedas observar el cielo durante unos minutos.","Bienestar","10 min","Gratis"],
+["🎁","Prepara una sorpresa","Deja una nota amable o un pequeño detalle para alguien de tu casa.","Conexión","10 min","Económico"],
+["🗺️","Descubre tu barrio","Elige una calle cercana por la que casi nunca pases y fíjate en sus escaparates y fachadas.","Aventura","20 min","Gratis"],
+["💃","Baila una canción","Pon una canción animada y baila como si nadie te estuviera mirando.","Alegría","4 min","Gratis"],
+["🧼","Pequeño reinicio","Dedica diez minutos a despejar una superficie. Disfruta de verla ordenada al terminar.","En casa","10 min","Gratis"],
+["📞","Llama en vez de escribir","Haz una llamada breve a alguien con quien hace tiempo que no hablas.","Conexión","10 min","Gratis"],
+["🌼","Busca algo bonito","Durante tu paseo o desde casa, encuentra algo bonito que normalmente no habrías mirado.","Bienestar","5 min","Gratis"],
+["📝","Escribe una mini lista","Apunta cinco cosas que te gustaría probar algún día, por pequeñas que sean.","Creatividad","7 min","Gratis"],
+["🍋","Agua con un toque especial","Prepara agua fresca con limón, naranja o hierbabuena si tienes en casa.","En casa","5 min","Económico"],
+["🎧","Escucha algo nuevo","Elige un artista o estilo musical que no conozcas y escucha una canción completa.","Aventura","5 min","Gratis"],
+["🧸","Recuerdo feliz","Busca una foto antigua y recuerda qué estaba pasando en ese momento.","Alegría","10 min","Gratis"],
+["🧹","Haz espacio para algo nuevo","Elige un cajón pequeño y retira tres cosas que ya no necesitas.","En casa","10 min","Gratis"],
+["🌟","Cumple un capricho sencillo","Haz hoy una cosa pequeña que llevas días posponiendo porque te apetece.","Alegría","15 min","Gratis"],
+["🤝","Ofrece tu ayuda","Pregunta a alguien cercano si necesita ayuda con una tarea pequeña.","Conexión","10 min","Gratis"]
+];
+let current=0,category="Todas";
+let fav=JSON.parse(localStorage.getItem("sh_favs")||"[]");
+const $=id=>document.getElementById(id);
+function show(i){current=i;let d=data[i];$("emoji").textContent=d[0];$("title").textContent=d[1];$("desc").textContent=d[2];$("category").textContent=d[3];$("time").textContent=d[4];$("cost").textContent=d[5];$("save").textContent=fav.includes(i)?"♥ Guardada":"♡ Guardar"}
+function pick(){let pool=data.map((d,i)=>i).filter(i=>category==="Todas"||data[i][3]===category);let choices=pool.filter(i=>i!==current);let i=(choices.length?choices:pool)[Math.floor(Math.random()*(choices.length||pool.length))];show(i)}
+function renderCats(){let cats=["Todas",...new Set(data.map(d=>d[3]))];$("categories").innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="cat"+(c===category?" active":"");b.textContent=c;b.onclick=()=>{category=c;renderCats();pick()};$("categories").append(b)})}
+function renderFav(){ $("count").textContent=fav.length+" guardadas";$("favorites").innerHTML="";if(!fav.length){$("favorites").innerHTML='<div class="small">Todavía no has guardado ninguna. Cuando encuentres una sorpresa que te guste, pulsa «Guardar».</div>';return}fav.forEach(i=>{let d=data[i],el=document.createElement("div");el.className="item";el.innerHTML=`<span class="mini">${d[0]}</span><div><strong>${d[1]}</strong><small>${d[3]} · ${d[4]}</small></div><button>Ver</button>`;el.querySelector("button").onclick=()=>{show(i);window.scrollTo({top:0,behavior:"smooth"})};$("favorites").append(el)})}
+$("next").onclick=pick;
+$("save").onclick=()=>{fav.includes(current)?fav=fav.filter(x=>x!==current):fav.push(current);localStorage.setItem("sh_favs",JSON.stringify(fav));show(current);renderFav()};
+$("share").onclick=async()=>{let d=data[current],text=`Mi sorpresa de hoy: ${d[1]} — ${d[2]} #SorpréndemeHoy`;if(navigator.share){try{await navigator.share({title:"Sorpréndeme Hoy",text})}catch(e){}}else{try{await navigator.clipboard.writeText(text);$("share").textContent="¡Copiado!";setTimeout(()=>$("share").textContent="↗ Compartir",1500)}catch(e){alert(text)}}};
+renderCats();show(0);renderFav();
+</script></body></html>
